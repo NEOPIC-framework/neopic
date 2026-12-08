@@ -24,4 +24,4 @@ include = ["operator_learning*"]
 dependencies = { file = ["requirements.txt"] }
 
 [project.urls]
-Homepage = "https://github.com/chelseajohn/operator_learning"
+Homepage = "https://github.com/NEOPIC-framework/neopic"
