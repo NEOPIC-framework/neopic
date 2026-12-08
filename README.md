@@ -1,4 +1,9 @@
-# NEOPIC
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="doc/logo/neopic_logo_dark.svg">
+    <img alt="NEOPIC" src="doc/logo/neopic_logo_light.svg" width="360">
+  </picture>
+</p>
 
 ---
 
@@ -25,8 +30,8 @@ python3 -m venv $NEOPIC_VENV
 source $NEOPIC_VENV/bin/activate
 
 # Clone the repository
-git clone https://github.com/chelseajohn/operator_learning.git
-cd operator_learning
+git clone https://github.com/NEOPIC-framework/neopic.git
+cd neopic
 
 # Install dependencies
 python -m pip install --upgrade pip
@@ -36,6 +41,11 @@ python -m pip install -r requirements.txt
 python -m pip install -e .
 ```
 **Note**: To install the environment on [JURECA-DC](https://apps.fz-juelich.de/jsc/hps/jureca/index.html) follow the instructions in [env/README.md](./env/README.md#jureca-dc-tested-setup).
+
+### 🧪 Regression tests
+
+Every PR that changes the code should pass the GPU regression tests in [tests/regression](tests/regression/README.md). The test data (checkpoints, inputs, baselines) is downloaded automatically from the Hugging Face dataset [NEOPIC-framework/neopic-regression](https://huggingface.co/datasets/NEOPIC-framework/neopic-regression).
+
 ---
 
 ## 🚀 Distributed Data Parallel (DDP) Training
@@ -116,13 +126,34 @@ profile:
 
 ## Paper, Code, Models
 
-To reproduce the original NEOPIC paper results use tags `neopic-arxiv-v1` and `neopic-arxiv-v1-nufft`. The configurations used for the NEOPIC papers are available in `config/neopic_paper/` in the corresponding Git tags.
+To reproduce the results of the original NEOPIC paper ([arXiv:2610.40528](https://arxiv.org/abs/2610.40528)) use tags `neopic-arxiv-v1` and `neopic-arxiv-v1-nufft`. The configurations used for the NEOPIC papers are available in `config/neopic_paper/` in the corresponding Git tags.
 
-The results are not reproduced exactly by the current codebase due to three implementation differences:
+The results are not reproduced exactly by the current codebase due to two implementation differences:
 
-- **Position normalization**: Normalized positions are mapped using (2\pi) instead of 6.28.
+- **Position normalization**: Normalized positions are mapped using 2π instead of 6.28.
 
 - **Fourier mode ordering**: The 2D Fourier modes of the Vandermonde transform are ordered consistently with the NUFFT implementation, without the previous x/y permutation.
 
-- **Numerical precision**: Inference is performed in full FP32 rather than TF32.
+**Numerical precision**: the paper results used TF32 for NEOPIC inference, which is also the default of the PIC evaluation on GPUs that support it (`tf32: true` in the `eval` section of the config). Set `tf32: false` for full FP32 inference, as in the regression tests.
 
+## Citing
+
+If you use this code, please cite:
+
+```bibtex
+@misc{muralikrishnan2026neopic,
+  title         = {{NEOPIC}: A Neural Operator Framework for Particle-based Kinetic Plasma Simulations},
+  author        = {Muralikrishnan, Sriramkrishnan and John, Chelsea Maria and Kelling, Jeffrey and Bussmann, Michael and Speck, Robert and Gibbon, Paul},
+  year          = {2026},
+  eprint        = {2610.40528},
+  archivePrefix = {arXiv}
+}
+```
+
+## Acknowledgement
+
+The project A Neural Operator Framework for Particle-based Kinetic Plasma Simulations - NEOPIC (INF funding code: ZT-I-PF-5-242) underlying this codebase is funded by the Initiative and Networking Fund of the Helmholtz Association in the framework of the Helmholtz AI project call.
+
+## Logo
+
+The NEOPIC logo was designed by Jeffrey Kelling (Helmholtz-Zentrum Dresden-Rossendorf).
