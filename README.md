@@ -5,8 +5,6 @@
   </picture>
 </p>
 
-# NEOPIC
-
 ---
 
 This repository contains implementations, experimental scripts, and documentation related to **[NEOPIC](https://arxiv.org/abs/2610.40528)** — a framework for learning the field operator in particle-based methods applied to kinetic plasma simulations.
@@ -128,7 +126,7 @@ profile:
 
 ## Paper, Code, Models
 
-To reproduce the original NEOPIC paper results use tags `neopic-arxiv-v1` and `neopic-arxiv-v1-nufft`. The configurations used for the NEOPIC papers are available in `config/neopic_paper/` in the corresponding Git tags.
+To reproduce the results of the original NEOPIC paper ([arXiv:2610.40528](https://arxiv.org/abs/2610.40528)) use tags `neopic-arxiv-v1` and `neopic-arxiv-v1-nufft`. The configurations used for the NEOPIC papers are available in `config/neopic_paper/` in the corresponding Git tags.
 
 The results are not reproduced exactly by the current codebase due to two implementation differences:
 
@@ -137,6 +135,20 @@ The results are not reproduced exactly by the current codebase due to two implem
 - **Fourier mode ordering**: The 2D Fourier modes of the Vandermonde transform are ordered consistently with the NUFFT implementation, without the previous x/y permutation.
 
 **Numerical precision**: the paper results used TF32 for NEOPIC inference, which is also the default of the PIC evaluation on GPUs that support it (`tf32: true` in the `eval` section of the config). Set `tf32: false` for full FP32 inference, as in the regression tests.
+
+## Citing
+
+If you use this code, please cite:
+
+```bibtex
+@misc{muralikrishnan2026neopic,
+  title         = {{NEOPIC}: A Neural Operator Framework for Particle-based Kinetic Plasma Simulations},
+  author        = {Muralikrishnan, Sriramkrishnan and John, Chelsea Maria and Kelling, Jeffrey and Bussmann, Michael and Speck, Robert and Gibbon, Paul},
+  year          = {2026},
+  eprint        = {2610.40528},
+  archivePrefix = {arXiv}
+}
+```
 
 ## Acknowledgement
 
